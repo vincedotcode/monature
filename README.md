@@ -1,91 +1,117 @@
-# MoNature – Sustainable Development Platform
+# MoNature 🌿
 
-MoNature is a web platform dedicated to promoting the United Nations Sustainable Development Goals (SDGs) and encouraging community engagement in environmental initiatives. The site provides a hub where users can explore upcoming events, join a community forum, support environmental causes through donations, play educational games, interact with an AI assistant, and easily get in touch with the organizers.
+**A sustainability platform built around the UN Sustainable Development Goals — events, community, donations, maps, and an AI assistant that can actually answer SDG questions.**
 
-## 🌿 Core Sections
+[**Live**](https://monature.vercel.app)
 
-- **Events** – Browse and participate in cleanup days, tree‑planting sessions and other sustainability events. Organizations can contact us to add their own events.
-- **Community Forum** – Share ideas, ask questions and connect with like‑minded individuals to collaborate on green initiatives.
-- **Donations** – Support our cause; donations help fund events and projects that protect the environment.
-- **Game** – An interactive game (in development) designed to teach players about sustainability and environmental stewardship.
-- **AI Chat** – Chat with MoNature’s AI to get instant answers about SDGs, our mission and upcoming events.
-- **Contact** – Reach out via a built‑in form if you have ideas, feedback or partnership requests.
-- **User accounts** – Sign up and log in to personalise your experience and participate in the community.
-- **Dark/light mode** – Toggle between themes for comfortable viewing.
+---
 
-## 🛠️ Tech Stack
+## What's in it
 
-MoNature is built with modern web technologies:
+**Events** — Browse and join cleanups, tree-planting sessions and other local sustainability events. Organisations can submit their own. Locations render on an interactive Leaflet map.
 
-- **Frontend**: likely [Next.js](https://nextjs.org/) (deployed on Vercel) using TypeScript and React.
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/) and custom components.
-- **State/Data**: APIs may be backed by [Supabase](https://supabase.com/) for auth and database services.
-- **Deployment**: The site is hosted on [Vercel](https://vercel.com/).
+**Community forum** — Post, reply and organise around green initiatives.
 
-> _Note: If you’re working on the project locally, consult `package.json` for the precise dependencies._
+**Donations** — Stripe-backed giving that funds the events and projects on the platform.
 
-## 🚀 Running Locally
+**AI assistant** — Ask about the SDGs, the platform's mission, or what's coming up. Backed by OpenAI and Google's Generative AI on the server side, not a canned FAQ.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/vincedotcode/monature.git
-   cd monature
-   ```
+**Educational game** — An interactive game teaching sustainability concepts.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   # or
-   pnpm install
-   ```
+**Accounts** — JWT-based sign-up and login, with a personalised view of events and forum activity.
 
-3. **Set up environment variables**
+**Themes** — Dark and light mode via `next-themes`.
 
-   Create a `.env.local` file at the project root and provide any required secrets, such as Supabase keys or API endpoints. Example variables might include:
+**Installable** — Configured as a PWA through `next-pwa`.
 
-   ```bash
-   NEXT_PUBLIC_SUPABASE_URL=your-supabase-url
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
-   ```
+---
 
-   Refer to `.env.example` (if present) for all expected variables.
+## Stack
 
-4. **Start the development server**
-   ```bash
-   npm run dev
-   ```
-   Navigate to `http://localhost:3000` (or the port configured in your environment) to view the site.
+**Frontend** — Next.js 14 (App Router), TypeScript, Tailwind CSS, shadcn/ui on Radix primitives, Framer Motion, React Hook Form + Zod, Recharts for data views, React Leaflet for maps, `next-pwa`
 
-5. **Build for production**
-   ```bash
-   npm run build
-   npm start
-   ```
-   This will generate an optimized build and start a production server.
+**Backend** — Node.js, Express, MongoDB (Mongoose), JWT + bcrypt auth, Multer + Cloudinary for media, SendGrid for email, Puppeteer for scraped/generated content
 
-## 👏 Contributing
+**AI** — OpenAI and Google Generative AI (Gemini)
 
-Contributions are welcome! Whether you want to report a bug, suggest a feature or add a new section, feel free to open an issue or pull request.
+**Payments** — Stripe
 
-1. Fork the repo and create your branch:
-   ```bash
-   git checkout -b feature/my-feature
-   ```
-2. Commit your changes:
-   ```bash
-   git commit -m 'Add my feature'
-   ```
-3. Push to your branch and open a PR:
-   ```bash
-   git push origin feature/my-feature
-   ```
+**Docs** — Swagger at `/api-docs`
 
-Please follow existing code style and include tests if applicable.
+---
 
-## 📜 License
+## Repository layout
 
-This project is open-source under the MIT License. See the [LICENSE](LICENSE) file for details.
+```
+monature/
+├── client/     # Next.js frontend
+└── server/     # Express API
+```
 
-## 🌳 Join Us
+---
 
-MoNature is a growing platform with a mission to protect our planet. Visit [monature.vercel.app](https://monature.vercel.app/) to explore the live site, join events and connect with the community.
+## Running locally
+
+**Prerequisites:** Node.js 18+, MongoDB (local or Atlas), and keys for Stripe, OpenAI and Cloudinary.
+
+```bash
+git clone https://github.com/vincedotcode/monature.git
+cd monature
+```
+
+**Server**
+
+```bash
+cd server
+npm install
+cp .env.example .env
+npm run dev
+```
+
+```bash
+MONGODB_URI=
+JWT_SECRET=
+OPENAI_API_KEY=
+GOOGLE_API_KEY=
+STRIPE_SECRET_KEY=
+SENDGRID_API_KEY=
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+```
+
+**Client**
+
+```bash
+cd ../client
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+```bash
+NEXT_PUBLIC_API_URL=
+```
+
+---
+
+## Contributing
+
+Issues and pull requests are welcome — particularly around the events module and the game.
+
+```bash
+git checkout -b feature/my-feature
+git commit -m "Add my feature"
+git push origin feature/my-feature
+```
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+## Contact
+
+Vince Erkadoo — [vincedotcode.com](https://vincedotcode.com) · [vince@vincedotcode.com](mailto:vince@vincedotcode.com)
